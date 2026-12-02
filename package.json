@@ -1,0 +1,74 @@
+{
+  "name": "zena",
+  "version": "1.0.0",
+  "description": "Zena — browser with smart selection and AI answers",
+  "author": "Zena",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit",
+    "start": "electron-vite preview",
+    "dist": "electron-vite build && electron-builder --win"
+  },
+  "dependencies": {
+    "chrome-remote-interface": "^0.34.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "vn.zena.browser",
+    "productName": "Zena",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "zenna/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/dist/ZenaBackend.exe",
+        "to": "backend/ZenaBackend.exe"
+      },
+      {
+        "from": "backend/.env",
+        "to": "backend/.env"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Zena",
+      "createDesktopShortcut": true
+    },
+    "portable": {
+      "artifactName": "Zena.exe"
+    }
+  },
+  "allowScripts": {
+    "electron-builder@25.1.8": true
+  }
+}

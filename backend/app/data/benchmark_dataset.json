@@ -1,0 +1,108 @@
+{
+  "_comment": [
+    "Shared benchmark dataset. Every item carries either a deterministic",
+    "expected answer (grading.type checks) or a rubric judged by TWO different",
+    "verified models (never the model under test as sole judge).",
+    "Questions authored by hand on 2026-11-28; verified against textbook facts."
+  ],
+  "items": [
+    {
+      "id": "vn-general-1",
+      "task": "SIMPLE_QA",
+      "prompt": "Sông ngòi nước ta chủ yếu có hai mùa là mùa cạn và mùa lũ. Nhận định đúng hay sai?",
+      "grading": "keyword",
+      "expected_keywords": ["đúng"],
+      "forbidden_keywords": ["sai hoàn toàn"],
+      "rubric": ""
+    },
+    {
+      "id": "vn-general-2",
+      "task": "SIMPLE_QA",
+      "prompt": "Nhiệt độ lớn nhất trong ngày thường xuất hiện vào khoảng mấy giờ? Trả lời ngắn gọn.",
+      "grading": "number",
+      "expected_numbers": [13],
+      "rubric": "SGK Địa lý: khoảng 13 giờ hàng ngày (cũng chấp nhận 14-17 nếu mô hình nêu khoảng)."
+    },
+    {
+      "id": "mc-geo-1",
+      "task": "MULTIPLE_CHOICE",
+      "prompt": "Quốc gia rộng nhất thế giới theo diện tích là nước nào?\nA. Canada\nB. Trung Quốc\nC. Nga\nD. Brazil\nTrả lời theo mẫu 'Đáp án: X'.",
+      "grading": "mcq",
+      "expected_answer": "C",
+      "rubric": ""
+    },
+    {
+      "id": "mc-phys-1",
+      "task": "MULTIPLE_CHOICE",
+      "prompt": "Trong chân không, ánh sáng truyền với tốc độ xấp xỉ?\nA. 3.10^6 m/s\nB. 3.10^8 m/s\nC. 3.10^{10} m/s\nD. 3.10^{5} km/s\nTrả lời theo mẫu 'Đáp án: X'.",
+      "grading": "mcq",
+      "expected_answer": "B",
+      "rubric": ""
+    },
+    {
+      "id": "reason-math-1",
+      "task": "REASONING",
+      "prompt": "Một lớp có 40 học sinh, 60% thích Toán, 45% thích Văn, 25% thích cả hai. Hỏi bao nhiêu em không thích cả Toán lẫn Văn? Trả lời bằng con số cuối cùng.",
+      "grading": "number",
+      "expected_numbers": [20],
+      "rubric": "40*(1-(0.6+0.45-0.25))=20."
+    },
+    {
+      "id": "reason-logic-1",
+      "task": "REASONING",
+      "prompt": "Hôm qua của ngày mai là thứ Ba. Hỏi hôm qua của ngày kia là thứ mấy? Trả lời: thứ <X>.",
+      "grading": "keyword",
+      "expected_keywords": ["thứ tư|thứ 4"],
+      "forbidden_keywords": [],
+      "rubric": "'Hôm qua của ngày mai' = hôm nay => hôm nay thứ Ba. Ngày kia = thứ Năm; 'hôm qua của ngày kia' = thứ Tư."
+    },
+    {
+      "id": "sum-1",
+      "task": "SUMMARIZATION",
+      "prompt": "Tóm tắt tối đa 2 câu: 'Rừng ngập mặn ven biển Việt Nam phân bố chủ yếu ở đồng bằng sông Cửu Long, đặc biệt tại Cà Mau. Rừng ngập mặn chắn sóng, chống xói lở, là nơi sinh sản của nhiều loài thủy sản và hấp thụ lượng carbon lớn gấp 3-5 lần rừng trên cạn.'",
+      "grading": "keyword",
+      "expected_keywords": ["ngập mặn", "Cà Mau|Đồng bằng sông Cửu Long|ĐBSCL"],
+      "forbidden_keywords": [],
+      "rubric": "Bám sát 2 ý: phân bố chủ yếu ĐBSCL/Cà Mau; chức năng chắn sóng + sinh thái + carbon."
+    },
+    {
+      "id": "trans-1",
+      "task": "TRANSLATION",
+      "prompt": "Dịch sang tiếng Việt (chỉ xuất bản dịch): 'Climate change is intensifying the frequency of extreme weather events across Southeast Asia.'",
+      "grading": "keyword",
+      "expected_keywords": ["biến đổi khí hậu", "Đông Nam Á"],
+      "forbidden_keywords": [],
+      "rubric": "Bản dịch tự nhiên, đủ nghĩa, không lẫn tiếng Anh."
+    },
+    {
+      "id": "trans-2",
+      "task": "TRANSLATION",
+      "prompt": "Dịch sang tiếng Anh (chỉ xuất bản dịch): 'Hà Nội mùa thu, tiết trời se lạnh, hương hoa sữa lan tỏa khắp phố phường.'",
+      "grading": "keyword",
+      "expected_keywords": ["Hanoi|Ha Noi", "autumn|milk-flower|cold"],
+      "forbidden_keywords": [],
+      "rubric": "Dịch sát, đúng ngữ cảnh mùa thu Hà Nội."
+    },
+    {
+      "id": "code-1",
+      "task": "CODING",
+      "prompt": "Viết hàm Python is_prime(n) kiểm tra số nguyên tố, O(sqrt n), kèm ví dụ is_prime(97).",
+      "grading": "judge",
+      "rubric": "1) Đúng thuật toán (chặn n<=1, 2, chia hết; lặp đến sqrt). 2) Code chạy được, không lỗi cú pháp. 3) is_prime(97)=True. 4) Giải thích ngắn gọn. Score 1-5."
+    },
+    {
+      "id": "dbg-1",
+      "task": "DEBUGGING",
+      "prompt": "Đoạn Python sau lỗi gì, sửa thế nào?\n```\ndef tb(n):\n    if n == 0: return 1\n    return n * tb(n - 2)\n```\nGọi tb(5) sẽ ra kết quả sai ý muốn (5!! thay vì 5!). Nêu nguyên nhân và bản sửa.",
+      "grading": "judge",
+      "rubric": "Chỉ ra được bước nhảy n-2 làm thiếu các thừa số (5*3*1 thay vì 5*4*3*2*1); sửa thành tb(n-1) với điều kiện dừng 0 hoặc 1. Score 1-5."
+    },
+    {
+      "id": "essay-1",
+      "task": "ESSAY",
+      "prompt": "Viết đoạn văn 6-8 câu nêu hai nguyên nhân chính khiến kinh tế Việt Nam giai đoạn 1986-1990 gặp khó khăn BEFORE Đổi mới toàn diện phát huy kết quả.",
+      "grading": "judge",
+      "rubric": "Cần nêu đúng 2 trong các nguyên nhân kinh tế-xã hội trước/sau 1986 được SGK công nhận (ví dụ: cơ chế tập trung quan liêu bao cấp, chiến tranh biên giới & cấm vận, viện trợ giảm). Không bịa số liệu. Score 1-5."
+    }
+  ]
+}

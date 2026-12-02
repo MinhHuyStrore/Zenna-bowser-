@@ -1,0 +1,23 @@
+node_modules/
+out/
+dist/
+__pycache__/
+*.pyc
+.venv/
+.env
+*.log
+# runtime-mutable backend state (health history, UI overrides)
+backend/app/data/model_health.json
+backend/app/data/registry_overrides.json
+# PyInstaller outputs
+backend/build/
+backend/dist/
+backend/*.spec
+
+CocCoc/
+
+*.exe
+
+*.dat
+
+*.log

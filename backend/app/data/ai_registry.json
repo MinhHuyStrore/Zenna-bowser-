@@ -1,0 +1,208 @@
+{
+  "_comment": [
+    "ZENA MODEL REGISTRY + ROUTING POLICY — single management file.",
+    "verified=true ONLY after a real API test against https://api.ai-box.vn/v1",
+    "(probes on 2026-11-28). cost_input/cost_output USD per 1M tokens: null =",
+    "AI Box publishes no price list -> estimated cost stays null, never faked.",
+    "enabled=false or verified=false models NEVER enter auto routing.",
+    "ds/* = live 503 model_not_found => excluded, replaced by verified budget tier."
+  ],
+  "providers": {
+    "ai-box": { "base_url": "https://api.ai-box.vn/v1", "api": "openai-compatible" }
+  },
+  "models": [
+    {
+      "model_id": "glm-5.3",
+      "provider": "ai-box",
+      "task_capabilities": ["simple_qa", "multiple_choice", "essay", "summarization", "translation", "reasoning", "coding"],
+      "supports_text": true, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": true, "supports_coding": true, "supports_structured_output": true,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 1, "enabled": true, "verified": true,
+      "verified_evidence": "chat ok 3.6s VN; reasoning_content present; json_object accepted; image input explicitly rejected = text-only",
+      "notes": "Strong Vietnamese quality; project default."
+    },
+    {
+      "model_id": "glm-5.3-prime",
+      "provider": "ai-box",
+      "task_capabilities": ["multiple_choice", "reasoning", "essay", "simple_qa", "coding"],
+      "supports_text": true, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": true, "supports_coding": true, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 2, "enabled": true, "verified": true,
+      "verified_evidence": "chat ok 2.2s; reasoning_content present; structured output untested -> false",
+      "notes": "MULTIPLE_CHOICE primary per task spec."
+    },
+    {
+      "model_id": "qwen3.8-max-0902",
+      "provider": "ai-box",
+      "task_capabilities": ["reasoning", "essay", "multiple_choice", "simple_qa", "summarization", "coding"],
+      "supports_text": true, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": true, "supports_coding": true, "supports_structured_output": true,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 3, "enabled": true, "verified": true,
+      "verified_evidence": "chat ok 5.2s VN; json_object returned valid JSON; reasoning_content present",
+      "notes": "Flagship reasoning candidate per task spec."
+    },
+    {
+      "model_id": "kimi-k2.7-code",
+      "provider": "ai-box",
+      "task_capabilities": ["coding", "debugging", "reasoning"],
+      "supports_text": true, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": true, "supports_coding": true, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 2, "enabled": true, "verified": true,
+      "verified_evidence": "chat ok 1.9s; reasoning_content present",
+      "notes": "CODING/DEBUGGING primary per task spec."
+    },
+    {
+      "model_id": "kimi-k3",
+      "provider": "ai-box",
+      "task_capabilities": ["reasoning", "essay", "multiple_choice", "simple_qa"],
+      "supports_text": true, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": true, "supports_coding": false, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 4, "enabled": true, "verified": true,
+      "verified_evidence": "chat ok 1.7s VN; slow on long outputs (essay 26.8s); json_object produced empty content at small budget -> structured false",
+      "notes": "Needs generous timeout; fallback role."
+    },
+    {
+      "model_id": "qwen3.8-flash",
+      "provider": "ai-box",
+      "task_capabilities": ["simple_qa", "translation", "summarization", "multiple_choice"],
+      "supports_text": true, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": false, "supports_coding": false, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 1, "enabled": true, "verified": true,
+      "verified_evidence": "chat ok 1.35s — fastest candidate measured",
+      "notes": "Budget tier; replaces unavailable ds/deepseek-flash in task-spec policy."
+    },
+    {
+      "model_id": "glm-5.2-fast-preview",
+      "provider": "ai-box",
+      "task_capabilities": ["simple_qa", "translation", "summarization"],
+      "supports_text": true, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": false, "supports_coding": false, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 2, "enabled": true,
+      "verified": true,
+      "verified_evidence": "chat ok 1.27s; terse-prompt output quality raw — depth-pending-benchmark",
+      "notes": "Extra budget fallback only; benchmark will decide quality."
+    },
+    {
+      "model_id": "qwen3.8-omni-flash",
+      "provider": "ai-box",
+      "task_capabilities": ["image_understanding", "simple_qa"],
+      "supports_text": true, "supports_vision": true, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": false, "supports_coding": false, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 1, "enabled": true, "verified": true,
+      "verified_evidence": "48x48 red PNG -> 'Đỏ' in 1.4s; rejects <10px images (real input validation). Audio NOT verified.",
+      "notes": "Only verified vision primary."
+    },
+    {
+      "model_id": "qwen3.7-plus",
+      "provider": "ai-box",
+      "task_capabilities": ["image_understanding"],
+      "supports_text": true, "supports_vision": true, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": false, "supports_coding": false, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 2, "enabled": true, "verified": true,
+      "verified_evidence": "48x48 red PNG -> 'Đỏ' in 2.1s",
+      "notes": "Vision fallback."
+    },
+    {
+      "model_id": "qwen-image-3.0-pro",
+      "provider": "ai-box",
+      "task_capabilities": ["image_generation"],
+      "supports_text": false, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": false, "supports_coding": false, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 1, "enabled": false, "verified": true,
+      "verified_evidence": "POST /images/generations 200 with image data in 49.5s",
+      "notes": "No overlay UI path (text selection flow) -> enabled=false; testable via admin API."
+    },
+    {
+      "model_id": "wan3.0-video-prime",
+      "provider": "ai-box",
+      "task_capabilities": ["video_generation"],
+      "supports_text": false, "supports_vision": false, "supports_audio": false, "supports_video": true,
+      "supports_reasoning": false, "supports_coding": false, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 1, "enabled": false, "verified": false,
+      "verified_evidence": "present in /models catalog only — generation NOT yet tested",
+      "notes": "UNVERIFIED => never auto-selected."
+    },
+    {
+      "model_id": "text-embedding-v4",
+      "provider": "ai-box",
+      "task_capabilities": ["embedding"],
+      "supports_text": true, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": false, "supports_coding": false, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 1, "enabled": true, "verified": true,
+      "verified_evidence": "POST /embeddings 200 real vector",
+      "notes": "Utility; not routed from overlay."
+    },
+    {
+      "model_id": "qwen3-rerank",
+      "provider": "ai-box",
+      "task_capabilities": ["reranking"],
+      "supports_text": true, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": false, "supports_coding": false, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 1, "enabled": true, "verified": true,
+      "verified_evidence": "POST /rerank 200 with relevance scores (note: endpoint is /rerank, /reranks 404)",
+      "notes": "Utility; not routed from overlay."
+    },
+    {
+      "model_id": "ds/deepseek-flash",
+      "provider": "ai-box",
+      "task_capabilities": ["simple_qa", "translation"],
+      "supports_text": true, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": false, "supports_coding": false, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 9, "enabled": false, "verified": false,
+      "verified_evidence": "HTTP 503 model_not_found on live gateway 2026-11-28",
+      "notes": "Task-spec proposed it; live test failed => registered but never auto-selected."
+    },
+    {
+      "model_id": "ds/deepseek-v4-pro",
+      "provider": "ai-box",
+      "task_capabilities": ["reasoning"],
+      "supports_text": true, "supports_vision": false, "supports_audio": false, "supports_video": false,
+      "supports_reasoning": false, "supports_coding": false, "supports_structured_output": false,
+      "context_limit": null, "cost_input": null, "cost_output": null,
+      "priority": 9, "enabled": false, "verified": false,
+      "verified_evidence": "HTTP 503 model_not_found on live gateway 2026-11-28",
+      "notes": "Same."
+    }
+  ],
+  "policies": {
+    "REASONING":       ["qwen3.8-max-0902", "glm-5.3", "kimi-k3"],
+    "MULTIPLE_CHOICE": ["glm-5.3-prime", "qwen3.8-max-0902", "glm-5.3"],
+    "ESSAY":           ["qwen3.8-max-0902", "glm-5.3", "kimi-k3"],
+    "CODING":          ["kimi-k2.7-code", "glm-5.3"],
+    "DEBUGGING":       ["kimi-k2.7-code", "glm-5.3"],
+    "SIMPLE_QA":       ["qwen3.8-flash", "glm-5.2-fast-preview", "glm-5.3"],
+    "TRANSLATION":     ["qwen3.8-flash", "glm-5.3", "glm-5.2-fast-preview"],
+    "SUMMARIZATION":   ["qwen3.8-flash", "glm-5.3"],
+    "IMAGE_UNDERSTANDING": ["qwen3.8-omni-flash", "qwen3.7-plus"],
+    "IMAGE_GENERATION": ["qwen-image-3.0-pro"],
+    "VIDEO_GENERATION": ["wan3.0-video-prime"],
+    "EMBEDDING": ["text-embedding-v4"],
+    "RERANKING": ["qwen3-rerank"],
+    "AUDIO": []
+  },
+  "router": {
+    "enabled": true,
+    "auto_fallback": true,
+    "max_fallbacks": 2,
+    "cost_optimization": true,
+    "quality_priority": false,
+    "circuit_breaker_failures": 3,
+    "circuit_cooldown_s": 60,
+    "degraded_latency_ms": 20000
+  },
+  "default_model": "glm-5.3"
+}
